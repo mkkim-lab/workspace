@@ -1,0 +1,266 @@
+##IAR Ninja build file
+
+
+#Rules
+rule COMPILER_XCL
+  command = C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\XclFileGenerator.exe $xclcommand -f "$rspfile_name"
+  description = IAR_NEW_TOOL+++COMPILER_XCL+++$in+++"C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\XclFileGenerator.exe" $flags
+  rspfile = $rspfile_name
+  rspfile_content = $flags
+
+rule INDEXER
+  command = C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\SourceIndexer.exe $flags
+  depfile = $out.dep
+  description = IAR_NEW_TOOL+++INDEXER+++$out+++"C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\SourceIndexer.exe" $flags
+
+rule MAKEBROWSE
+  command = C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\makeBrowseData.exe $flags
+  description = IAR_NEW_TOOL+++MAKEBROWSE+++$out+++"C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\makeBrowseData.exe" $flags
+
+rule PDBLINK
+  command = C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\PbdLink.exe $flags
+  description = IAR_NEW_TOOL+++PDBLINK+++$out+++"C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\PbdLink.exe" $flags
+
+
+
+#Build steps
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\gpio.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Core\Src\gpio.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\gpio.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\gpio.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Core\Src\gpio.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Application\User\Core --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\gpio.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\gpio.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\main.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Core\Src\main.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\main.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\main.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Core\Src\main.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Application\User\Core --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\main.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\main.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\spi.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Core\Src\spi.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\spi.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\spi.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Core\Src\spi.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Application\User\Core --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\spi.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\spi.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_hal_msp.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Core\Src\stm32f4xx_hal_msp.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_hal_msp.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_hal_msp.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Core\Src\stm32f4xx_hal_msp.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Application\User\Core --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_hal_msp.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_hal_msp.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_it.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Core\Src\stm32f4xx_it.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_it.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_it.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Core\Src\stm32f4xx_it.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Application\User\Core --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_it.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_it.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\usart.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Core\Src\usart.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\usart.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\usart.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Core\Src\usart.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Application\User\Core --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\usart.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\usart.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\CMSIS\system_stm32f4xx.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Core\Src\system_stm32f4xx.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\CMSIS\system_stm32f4xx.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\CMSIS\system_stm32f4xx.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Core\Src\system_stm32f4xx.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\CMSIS --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\CMSIS\system_stm32f4xx.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\CMSIS\system_stm32f4xx.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_cortex.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_cortex.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_cortex.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_cortex.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_cortex.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma_ex.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma_ex.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma_ex.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma_ex.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma_ex.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_exti.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_exti.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_exti.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_exti.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_exti.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ex.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ex.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ex.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ex.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ex.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ramfunc.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ramfunc.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ramfunc.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ramfunc.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ramfunc.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_gpio.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_gpio.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_gpio.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_gpio.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_gpio.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr_ex.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr_ex.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr_ex.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr_ex.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr_ex.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc_ex.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc_ex.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc_ex.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc_ex.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc_ex.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_spi.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_spi.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_spi.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_spi.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_spi.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_spi.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_spi.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_uart.xcl : COMPILER_XCL 
+  xclcommand = -source_file d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c -xcl_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_uart.xcl -macro_file d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_uart.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c -D USE_HAL_DRIVER -D STM32F446xx -o d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\Obj\Drivers\STM32F4xx_HAL_Driver --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I d$:\stm32_workspace\SPI_ADC\EWARM/../Core/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Device/ST/STM32F4xx/Include\ -I d$:\stm32_workspace\SPI_ADC\EWARM/../Drivers/CMSIS/Include\ -Ohz --predef_macros d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_uart.tmp
+  rspfile_name = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_uart.xcl.rsp
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\gpio.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\gpio.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Core\Src\gpio.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\gpio.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\gpio.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\main.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\main.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Core\Src\main.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\main.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\main.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\spi.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\spi.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Core\Src\spi.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\spi.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\spi.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_hal_msp.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_hal_msp.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Core\Src\stm32f4xx_hal_msp.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_hal_msp.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_hal_msp.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_it.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_it.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Core\Src\stm32f4xx_it.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_it.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_it.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\usart.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\usart.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Core\Src\usart.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\usart.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\usart.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\CMSIS\system_stm32f4xx.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\CMSIS\system_stm32f4xx.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Core\Src\system_stm32f4xx.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\CMSIS\system_stm32f4xx.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\CMSIS\system_stm32f4xx.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_cortex.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_cortex.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_cortex.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_cortex.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma_ex.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma_ex.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma_ex.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma_ex.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_exti.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_exti.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_exti.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_exti.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ex.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ex.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ex.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ex.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ramfunc.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ramfunc.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ramfunc.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ramfunc.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_gpio.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_gpio.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_gpio.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_gpio.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr_ex.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr_ex.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr_ex.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr_ex.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc_ex.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc_ex.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc_ex.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc_ex.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_spi.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_spi.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_spi.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_spi.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_spi.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_uart.pbi : INDEXER d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_uart.xcl |  $
+d$:\stm32_workspace\SPI_ADC\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c
+  flags = -out=d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_uart.pbi -f d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_uart.xcl
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC.pbw : MAKEBROWSE d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC.pbd
+  flags = d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC.pbd -output d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC.pbw
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part0.pbi : PDBLINK d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\gpio.pbi |  $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\main.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\spi.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_hal_msp.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_it.pbi
+  flags = -M d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part0.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\gpio.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\main.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\spi.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_hal_msp.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\stm32f4xx_it.pbi
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part1.pbi : PDBLINK d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\usart.pbi |  $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\CMSIS\system_stm32f4xx.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_cortex.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma.pbi
+  flags = -M d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part1.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Application\User\Core\usart.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\CMSIS\system_stm32f4xx.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_cortex.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma.pbi
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part2.pbi : PDBLINK d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma_ex.pbi |  $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_exti.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ex.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ramfunc.pbi
+  flags = -M d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part2.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_dma_ex.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_exti.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ex.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_flash_ramfunc.pbi
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part3.pbi : PDBLINK d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_gpio.pbi |  $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr_ex.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc_ex.pbi
+  flags = -M d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part3.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_gpio.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_pwr_ex.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_rcc_ex.pbi
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part4.pbi : PDBLINK d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_spi.pbi |  $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_uart.pbi
+  flags = -M d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part4.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_spi.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\Drivers\STM32F4xx_HAL_Driver\stm32f4xx_hal_uart.pbi
+
+build d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC.pbd : PDBLINK d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part0.pbi |  $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part1.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part2.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part3.pbi $
+d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part4.pbi
+  flags = -M d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC.pbd d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part0.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part1.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part2.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part3.pbi d$:\stm32_workspace\SPI_ADC\EWARM\SPI_ADC\BrowseInfo\SPI_ADC_part4.pbi
+
